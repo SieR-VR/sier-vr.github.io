@@ -1,7 +1,12 @@
 import { Twitter, Instagram, GitHub, Linkedin } from "react-feather";
 import siteConfig from "@/data/siteConfig";
 import { cx } from "@/lib/utils";
-import { ThemeSelect } from "@/components/ThemeSelect";
+import dynamic from "next/dynamic";
+
+const ThemeSelect = dynamic(
+  () => import("@/components/ThemeSelect").then((module) => module.ThemeSelect),
+  { ssr: false }
+);
 
 const iconProps = { className: "w-4 h-4" };
 

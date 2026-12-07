@@ -30,7 +30,6 @@ const Home: NextPage<HomeProps> = ({ posts }) => {
         <PostList posts={posts} />
         <div className="mt-8">
           <Link
-            passHref
             href="/posts"
             className="group inline-flex items-center gap-2 text-pink-600"
           >

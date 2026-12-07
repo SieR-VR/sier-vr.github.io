@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { Command, Sun, Moon, Code } from "react-feather";
 import { cx } from "@/lib/utils";
@@ -19,13 +18,9 @@ const THEME_MAP: { [key: string]: { label: string; icon: React.ReactNode } } = {
 };
 
 export const ThemeSelect = () => {
-  const [mounted, setMounted] = useState(false);
   const { theme: activeTheme, themes, setTheme } = useTheme();
 
-  // When mounted on client, now we can show the UI
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) return null;
+  if (!activeTheme) return null;
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) =>
     setTheme(e.target.value);
@@ -42,7 +37,7 @@ export const ThemeSelect = () => {
           "opacity-50"
         )}
       >
-        {THEME_MAP[activeTheme!].icon}
+        {THEME_MAP[activeTheme].icon}
       </span>
       <span
         aria-hidden={true}
