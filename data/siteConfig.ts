@@ -8,8 +8,7 @@ const siteConfig: SiteConfig = {
     "Starter template for a personal website blog, built with Next.js, MDX, and Tailwind CSS.",
   siteThumbnail: "/og-image.png",
   nav: [
-    { label: "Posts", href: "/posts" },
-    { label: "About", href: "/about" },
+    { label: "Posts", href: "/posts" }
   ],
   social: {
     github: "https://github.com/sier-vr",
